@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src https://cmsassets.rgpub.io; connect-src https://api.riftcodex.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Rift Search</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Rift Search</h1>
+    <p class="sub">Search Riftbound cards by rules text or name. Data from <a href="https://riftcodex.com" rel="noopener noreferrer">Riftcodex</a>.</p>
+  </header>
+
+  <form id="search" role="search" autocomplete="off">
+    <label class="visually-hidden" for="q">Search cards</label>
+    <input id="q" name="q" type="search" placeholder="e.g. play a gold token" maxlength="100" autofocus>
+    <fieldset class="mode">
+      <legend class="visually-hidden">Search by</legend>
+      <label><input type="radio" name="mode" value="text" checked> Card text</label>
+      <label><input type="radio" name="mode" value="name"> Name</label>
+    </fieldset>
+  </form>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <ul id="results" class="grid"></ul>
+
+  <nav id="pager" hidden>
+    <button id="prev" type="button">← Prev</button>
+    <span id="pageinfo"></span>
+    <button id="next" type="button">Next →</button>
+  </nav>
+
+  <template id="card-tpl">
+    <li class="card">
+      <img loading="lazy" width="744" height="1039">
+      <div class="body">
+        <h2 class="name"></h2>
+        <p class="meta"></p>
+        <p class="stats"></p>
+        <p class="text"></p>
+        <p class="flavour"></p>
+        <p class="foot"></p>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

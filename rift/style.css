@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --panel: #171b22;
+  --line: #2a303b;
+  --text: #e7e9ee;
+  --muted: #9aa3b2;
+  --accent: #d8b45a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+.sub { margin: 0.25rem 0 1.5rem; color: var(--muted); }
+a { color: var(--accent); }
+
+form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+input[type="search"] {
+  flex: 1 1 320px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.mode { display: flex; gap: 1rem; border: 0; padding: 0; margin: 0; color: var(--muted); }
+.mode label { cursor: pointer; }
+.mode input { accent-color: var(--accent); }
+
+#status { min-height: 1.5em; color: var(--muted); margin: 1rem 0; }
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card img { width: 100%; height: auto; display: block; background: #0a0c10; }
+.card .body { padding: 0.75rem 0.9rem 0.9rem; }
+.card p { margin: 0.35rem 0; }
+.name { margin: 0; font-size: 1.05rem; }
+.meta, .foot { color: var(--muted); font-size: 0.85rem; }
+.stats { color: var(--accent); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.text { font-size: 0.92rem; }
+.flavour { font-style: italic; color: var(--muted); font-size: 0.85rem; }
+
+#pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
+#pager button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+#pager button:disabled { opacity: 0.4; cursor: default; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
